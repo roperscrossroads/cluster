@@ -31,12 +31,11 @@ metadata:
   name: dagu-k8s-executor
   namespace: automation
 subjects:
-  # Dagu's chart (dagucloud/dagu 1.0.6) doesn't create per-component
-  # SAs and falls back to `default` in this namespace. Verified live
-  # 2026-05-09 via `kubectl -n automation get pods -o jsonpath`. If
-  # the chart adds dedicated SAs in a future bump, swap these.
+  # The chart (dagucloud/dagu 2.x) runs the scheduler and workers as its own
+  # ServiceAccount. Without this subject every k8s-step DAG fails at Job
+  # creation ("jobs.batch is forbidden").
   - kind: ServiceAccount
-    name: default
+    name: dagu
     namespace: automation
 roleRef:
   apiGroup: rbac.authorization.k8s.io
