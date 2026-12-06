@@ -9,3 +9,4 @@ resources:
   - ./grafanadatasources.yaml
   - ./grafanadashboards-starter.yaml
   - ./grafanadashboard-standby-apps.yaml
+  - ./grafanadashboard-host-speeds.yaml

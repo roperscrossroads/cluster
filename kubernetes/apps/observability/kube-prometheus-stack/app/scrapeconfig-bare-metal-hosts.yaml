@@ -1,0 +1,34 @@
+---
+# node_exporter on the other bare-metal and VM hosts of the lab (infra-new
+# monitoring/node-exporter.yml, node_exporter_hosts). Feeds the "Host disk and
+# network speeds" dashboard: disk and NIC throughput on every machine in one
+# place.
+#
+# Separate from job="proxmox-hosts" (the three mini hosts under the Talos VMs)
+# so the etcd and memory-pressure alerts that select that job stay as they are.
+# The dashboard reads both jobs.
+#
+# Targets and labels are not written here: this repo is public. They come from
+# the encrypted cluster-secrets (SCRAPE_TARGET_* is "name:port", SCRAPE_LABEL_*
+# the value of the host label), filled in by Flux post-build substitution.
+# Each target also needs a firewall rule from the k8s VLAN to :9100 (infra-new,
+# node_exporter_hosts loop); until it is applied the target shows down.
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: bare-metal-hosts
+  labels:
+    release: kube-prometheus-stack
+spec:
+  jobName: bare-metal-hosts
+  scrapeInterval: 30s
+  metricsPath: /metrics
+  staticConfigs:
+    - targets: ["${SCRAPE_TARGET_A}"]
+      labels: {host: "${SCRAPE_LABEL_A}"}
+    - targets: ["${SCRAPE_TARGET_B}"]
+      labels: {host: "${SCRAPE_LABEL_B}"}
+    - targets: ["${SCRAPE_TARGET_C}"]
+      labels: {host: "${SCRAPE_LABEL_C}"}
+    - targets: ["${SCRAPE_TARGET_D}"]
+      labels: {host: "${SCRAPE_LABEL_D}"}

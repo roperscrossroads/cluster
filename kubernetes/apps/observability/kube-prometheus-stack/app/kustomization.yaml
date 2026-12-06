@@ -8,6 +8,7 @@ resources:
   - ./helmrelease.yaml
   - ./alertmanagerconfig.yaml
   - ./scrapeconfig-proxmox-hosts.yaml
+  - ./scrapeconfig-bare-metal-hosts.yaml
   - ./prometheusrule-hosts-etcd.yaml
 
 # No internal-ca configMapGenerator here: the alertmanager webhook now targets
