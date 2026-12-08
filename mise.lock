@@ -909,7 +909,7 @@ backend = "ubi:cue-lang/cue"
 specifiers = ["0.18.0"]
 
 [[tools.uv]]
-version = "0.13.12"
+version = "0.13.13"
 backend = "aqua:astral-sh/uv"
 specifiers = ["0.13.10"]
 
