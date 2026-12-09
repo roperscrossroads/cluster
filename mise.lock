@@ -478,7 +478,7 @@ checksum = "sha256:03af0db72f7ba1108065365a21e2a9e581a6fdf9fd8191156373e17aab75e
 url = "https://get.helm.sh/helm-v4.3.2-windows-amd64.tar.gz"
 
 [[tools."aqua:helmfile/helmfile"]]
-version = "1.8.6"
+version = "1.8.7"
 backend = "aqua:helmfile/helmfile"
 specifiers = ["1.8.5"]
 
