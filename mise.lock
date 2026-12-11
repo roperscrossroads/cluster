@@ -864,7 +864,7 @@ backend = "pipx:pre-commit"
 specifiers = ["4.7.0"]
 
 [[tools.python]]
-version = "3.15.2"
+version = "3.15.3"
 backend = "core:python"
 specifiers = ["3.15.2"]
 
