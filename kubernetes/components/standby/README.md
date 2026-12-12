@@ -80,6 +80,8 @@ spec:
 | `STANDBY_HEALTH_PATH` | `/healthz` | static route: answers `standby` at zero without waking the app |
 | `STANDBY_WAKE_PATH` | `/` | what the wake check requests; must need the app (not the health path) |
 | `STANDBY_WAKE_SCHEDULE` | `0 9 * * *` | cron (UTC) for the wake check; weekly or monthly for a rarely used app whose cold start is costly |
+| `STANDBY_WAKE_TIMEOUT` | `120` | seconds (no unit) the wake check waits for an answer; set it above `STANDBY_READINESS_TIMEOUT` when a cold start can take over 2 minutes |
+| `STANDBY_WAKE_DEADLINE` | `180` | seconds (no unit) before the wake-check Job is killed; keep it above `STANDBY_WAKE_TIMEOUT` |
 | `STANDBY_READINESS_TIMEOUT` | `60s` | how long a request waits for a cold start before 504 |
 | `STANDBY_MAX_REPLICAS` | `1` | `standby-scaling` only |
 | `STANDBY_COOLDOWN` | `300` | seconds idle before scaling to zero; `standby-scaling` only |

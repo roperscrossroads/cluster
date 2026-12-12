@@ -25,6 +25,8 @@ spec:
       # Cold start is minutes: the postStart hook re-pulls the model (cached on
       # the PVC) and the readiness probe waits 180 s. LiteLLM allows 600 s.
       STANDBY_READINESS_TIMEOUT: 480s
+      STANDBY_WAKE_TIMEOUT: "500"               # outlast the 480 s above, so a failed start shows as its 504
+      STANDBY_WAKE_DEADLINE: "560"
       STANDBY_WAKE_SCHEDULE: "0 9 * * 4"       # weekly (Thursday 09:00 UTC); 4Gi per wake
     substituteFrom:
       - name: cluster-secrets
