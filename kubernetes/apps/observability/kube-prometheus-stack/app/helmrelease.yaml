@@ -301,6 +301,10 @@ spec:
         groups:
           - name: cronjob
             rules:
+              # Over 36h without a success is only a problem if the CronJob's
+              # own schedule says so: its latest run has not succeeded, or its
+              # next run is over 1h overdue. Without that, every weekly
+              # CronJob alerts from 36h after each good run until the next.
               - alert: CronJobNotSucceeding
                 annotations:
                   summary: >-
@@ -310,6 +314,12 @@ spec:
                 expr: |-
                   (
                     time() - kube_cronjob_status_last_successful_time > 36 * 3600
+                  )
+                  and on (namespace, cronjob) (
+                    kube_cronjob_status_last_schedule_time
+                      > on (namespace, cronjob) kube_cronjob_status_last_successful_time
+                    or
+                    time() - kube_cronjob_next_schedule_time > 3600
                   )
                   and on (namespace, cronjob) kube_cronjob_spec_suspend == 0
                 for: 1h
