@@ -26,7 +26,9 @@ spec:
       # No retry: a second try finds the app already up and would hide the
       # failure.
       backoffLimit: 0
-      activeDeadlineSeconds: 180
+      # Backstop only: keep it above the wget timeout below, so a slow start
+      # fails with wget's message in the log instead of a killed pod.
+      activeDeadlineSeconds: ${STANDBY_WAKE_DEADLINE:=180}
       # KubeJobFailed fires for as long as a failed Job exists; removing it
       # after a day clears the alert by itself (the next run re-raises it if
       # the app is still broken).
@@ -55,7 +57,7 @@ spec:
                 - -c
                 - |
                   echo "waking $HOST$WAKE_PATH at $(date -u +%T)"
-                  wget -S -O /dev/null -T 120 --header "Host: $HOST" "$INTERCEPTOR$WAKE_PATH" 2>&1
+                  wget -S -O /dev/null -T ${STANDBY_WAKE_TIMEOUT:=120} --header "Host: $HOST" "$INTERCEPTOR$WAKE_PATH" 2>&1
                   rc=$?
                   echo "done at $(date -u +%T), exit $rc (a cold start shows x-keda-http-cold-start: true)"
                   exit $rc
