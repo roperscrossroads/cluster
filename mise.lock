@@ -318,7 +318,7 @@ url = "https://github.com/cloudflare/cloudflared/releases/download/2026.11.2/clo
 url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/783002883"
 
 [[tools."aqua:fluxcd/flux2"]]
-version = "2.10.1"
+version = "2.10.2"
 backend = "aqua:fluxcd/flux2"
 specifiers = ["2.10.1"]
 
