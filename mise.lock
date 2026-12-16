@@ -631,7 +631,7 @@ checksum = "sha256:98ee2ce86421b2e2ff24b4d3c081883487694371b8ca2e40e125f413677a5
 url = "https://dl.k8s.io/v1.37.3/bin/windows/amd64/kubectl.exe"
 
 [[tools."aqua:mikefarah/yq"]]
-version = "4.54.3"
+version = "4.55.1"
 backend = "aqua:mikefarah/yq"
 specifiers = ["4.54.3"]
 
