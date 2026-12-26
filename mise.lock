@@ -772,7 +772,7 @@ url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform
 url_api = "https://api.github.com/repos/yannh/kubeconform/releases/assets/438612665"
 
 [[tools."github:postfinance/topf"]]
-version = "0.6.2"
+version = "0.7.0"
 backend = "github:postfinance/topf"
 specifiers = ["v0.6.2"]
 
