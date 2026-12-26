@@ -24,7 +24,7 @@ spec:
         - name: app
           # Same image as default/echo, so nodes already have it cached
           # and a cold start measures the app, not an image pull.
-          image: ghcr.io/mendhak/http-https-echo:43
+          image: ghcr.io/mendhak/http-https-echo:44
           env:
             - name: HTTP_PORT
               value: "8080"
