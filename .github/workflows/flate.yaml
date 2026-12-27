@@ -54,7 +54,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Flate
-        uses: home-operations/flate/action@4e07f351352d235a335e5a1f0a088eab7ec40997 # v0.8.0
+        uses: home-operations/flate/action@90cd40f400e6c81eda8aaac2be9766e9181790fc # v0.8.3
         with:
           # The action defaults base to the default branch and exports it as
           # FLATE_BASE. The checkout here has no main ref, and --base is
@@ -97,7 +97,7 @@ jobs:
           path: default
 
       - name: Install Flate
-        uses: home-operations/flate/action@4e07f351352d235a335e5a1f0a088eab7ec40997 # v0.8.0
+        uses: home-operations/flate/action@90cd40f400e6c81eda8aaac2be9766e9181790fc # v0.8.3
         with:
           # The action defaults base to the default branch and exports it as
           # FLATE_BASE. The checkout here has no main ref, and --base is
